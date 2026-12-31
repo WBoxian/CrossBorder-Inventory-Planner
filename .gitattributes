@@ -9,3 +9,7 @@
 *.pbir text
 *.pbism text
 *.tmdl text
+docs/data.js linguist-generated=true
+docs/land.js linguist-generated=true
+docs/CrossBorder-Inventory.zip linguist-generated=true
+data/mart/* linguist-generated=true

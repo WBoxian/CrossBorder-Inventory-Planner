@@ -1,0 +1,375 @@
+{
+  "source": {
+    "source_rows": 1067371,
+    "filter": {
+      "credit_or_adjustment": 22061,
+      "edge_days": 32112,
+      "kept": 75983,
+      "non_product": 7219,
+      "out_of_scope": 907473,
+      "sheet_overlap": 22523
+    },
+    "markets": {
+      "lines": 49856,
+      "invoices": 2104,
+      "units": 1190648,
+      "skus": 3371
+    },
+    "test_market_units": 344803
+  },
+  "cohort": {
+    "skus": 457,
+    "train": 361363,
+    "valid": 128455,
+    "test": 150772,
+    "positive_weeks": 12364,
+    "train_cells": 95056
+  },
+  "scores": {
+    "last4": {
+      "sku": {
+        "wape": 0.9284693024774604,
+        "bias": -0.03485306624702286
+      },
+      "lane": {
+        "wape": 1.2490097722153246,
+        "bias": -0.03485306624702286
+      },
+      "market": {
+        "wape": 0.47199228111215447,
+        "bias": -0.03485306624702286
+      },
+      "network": {
+        "wape": 0.19606417893651287,
+        "bias": -0.03485306624702286
+      }
+    },
+    "ma8": {
+      "sku": {
+        "wape": 0.8297619948085683,
+        "bias": -0.05693971187000389
+      },
+      "lane": {
+        "wape": 1.1412995552046226,
+        "bias": -0.05693971187000389
+      },
+      "market": {
+        "wape": 0.4001221296308254,
+        "bias": -0.05693971187000389
+      },
+      "network": {
+        "wape": 0.1933430126907814,
+        "bias": -0.05693971187000389
+      }
+    },
+    "ma13": {
+      "sku": {
+        "wape": 0.7724165559869844,
+        "bias": -0.08098006261449653
+      },
+      "lane": {
+        "wape": 1.0859343590841044,
+        "bias": -0.08098006261449654
+      },
+      "market": {
+        "wape": 0.37970976402699125,
+        "bias": -0.0809800626144969
+      },
+      "network": {
+        "wape": 0.16248108487895815,
+        "bias": -0.08098006261449656
+      }
+    },
+    "ses": {
+      "sku": {
+        "wape": 0.7746955823900442,
+        "bias": -0.07462517462070296
+      },
+      "lane": {
+        "wape": 1.0912177612830127,
+        "bias": -0.07462517462070299
+      },
+      "market": {
+        "wape": 0.3706454623710615,
+        "bias": -0.07462517462070302
+      },
+      "network": {
+        "wape": 0.17659994934576584,
+        "bias": -0.07462517462070296
+      }
+    },
+    "sba": {
+      "sku": {
+        "wape": 0.9371901651673699,
+        "bias": 0.10433487149081555
+      },
+      "lane": {
+        "wape": 1.2492960950141143,
+        "bias": 0.10433487149081556
+      },
+      "market": {
+        "wape": 0.33058075652836544,
+        "bias": 0.10433487149081555
+      },
+      "network": {
+        "wape": 0.1575299596195466,
+        "bias": 0.10433487149081556
+      }
+    },
+    "lgbm": {
+      "sku": {
+        "wape": 0.7736587629028325,
+        "bias": -0.04304243666876597
+      },
+      "lane": {
+        "wape": 1.0925502003490328,
+        "bias": -0.04304243666876596
+      },
+      "market": {
+        "wape": 0.3514571546974926,
+        "bias": -0.04304243666876597
+      },
+      "network": {
+        "wape": 0.16034351936801994,
+        "bias": -0.04304243666876596
+      }
+    },
+    "mix26": {
+      "sku": {
+        "wape": 0.7818480903301451,
+        "bias": -0.056939711870003906
+      },
+      "lane": {
+        "wape": 1.0992524180460155,
+        "bias": -0.05693971187000388
+      },
+      "market": {
+        "wape": 0.40012212963082533,
+        "bias": -0.05693971187000388
+      },
+      "network": {
+        "wape": 0.1933430126907814,
+        "bias": -0.05693971187000389
+      }
+    },
+    "mix39": {
+      "sku": {
+        "wape": 0.7752448163504185,
+        "bias": -0.05693971187000389
+      },
+      "lane": {
+        "wape": 1.0970219795714373,
+        "bias": -0.0569397118700039
+      },
+      "market": {
+        "wape": 0.40012212963082544,
+        "bias": -0.05693971187000384
+      },
+      "network": {
+        "wape": 0.1933430126907814,
+        "bias": -0.05693971187000389
+      }
+    },
+    "mix52": {
+      "sku": {
+        "wape": 0.7749683366716625,
+        "bias": -0.0569397118700039
+      },
+      "lane": {
+        "wape": 1.09258504292917,
+        "bias": -0.05693971187000389
+      },
+      "market": {
+        "wape": 0.4001221296308255,
+        "bias": -0.05693971187000395
+      },
+      "network": {
+        "wape": 0.1933430126907814,
+        "bias": -0.05693971187000389
+      }
+    },
+    "mixses": {
+      "sku": {
+        "wape": 0.7891619682680661,
+        "bias": -0.05693971187000384
+      },
+      "lane": {
+        "wape": 1.111452282523959,
+        "bias": -0.05693971187000383
+      },
+      "market": {
+        "wape": 0.40012212963082533,
+        "bias": -0.05693971187000388
+      },
+      "network": {
+        "wape": 0.1933430126907814,
+        "bias": -0.056939711870003844
+      }
+    }
+  },
+  "results": {
+    "base": {
+      "demand": 150772,
+      "filled": 78206,
+      "lost": 72566,
+      "fill": 0.5187037380946065,
+      "stock": 29252.846153846152,
+      "inventory_days": 35.311715703180965,
+      "stock_retail": 48077.56303654525,
+      "position_peak": 41696,
+      "units_ordered": 98343,
+      "cross_ship": 0,
+      "lane_points": 0,
+      "cap": 41696,
+      "cross_cap": 0,
+      "policy": {
+        "model": "ma8",
+        "cross": 0,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": false
+      },
+      "lines": 6574,
+      "whole_lines": 2769,
+      "line_fill": 0.4212047459689687
+    },
+    "forecast": {
+      "demand": 150772,
+      "filled": 80697,
+      "lost": 70075,
+      "fill": 0.5352253734115088,
+      "stock": 28954.596153846152,
+      "inventory_days": 34.951691958719124,
+      "stock_retail": 48064.208121944466,
+      "position_peak": 41696,
+      "units_ordered": 100686,
+      "cross_ship": 0,
+      "lane_points": 0,
+      "cap": 41696,
+      "cross_cap": 0,
+      "policy": {
+        "model": "mix39",
+        "cross": 0,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": false
+      },
+      "lines": 6574,
+      "whole_lines": 2880,
+      "line_fill": 0.43808944326133253
+    },
+    "share": {
+      "demand": 150772,
+      "filled": 98712,
+      "lost": 52060,
+      "fill": 0.6547104236860956,
+      "stock": 26687.884615384617,
+      "inventory_days": 32.21549757249357,
+      "stock_retail": 44765.95105711553,
+      "position_peak": 41696,
+      "units_ordered": 117860,
+      "cross_ship": 24569,
+      "lane_points": 44049,
+      "cap": 41696,
+      "cross_cap": 1042,
+      "policy": {
+        "model": "ma8",
+        "cross": 0.15,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": false
+      },
+      "lines": 6574,
+      "whole_lines": 4333,
+      "line_fill": 0.6591116519622756
+    },
+    "greedy": {
+      "demand": 150772,
+      "filled": 100580,
+      "lost": 50192,
+      "fill": 0.6670999920409625,
+      "stock": 26472.23076923077,
+      "inventory_days": 31.955177353885336,
+      "stock_retail": 44625.66812605167,
+      "position_peak": 41696,
+      "units_ordered": 119662,
+      "cross_ship": 24520,
+      "lane_points": 44161,
+      "cap": 41696,
+      "cross_cap": 1042,
+      "policy": {
+        "model": "mix39",
+        "cross": 0.15,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": true
+      },
+      "lines": 6574,
+      "whole_lines": 4473,
+      "line_fill": 0.6804076665652571
+    },
+    "plan": {
+      "demand": 150772,
+      "filled": 100936,
+      "lost": 49836,
+      "fill": 0.6694611731621256,
+      "stock": 26430.76923076923,
+      "inventory_days": 31.905128273154165,
+      "stock_retail": 44447.98378605632,
+      "position_peak": 41696,
+      "units_ordered": 119944,
+      "cross_ship": 24243,
+      "lane_points": 44028,
+      "cap": 41696,
+      "cross_cap": 1042,
+      "policy": {
+        "model": "mix39",
+        "cross": 0.15,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": false
+      },
+      "lines": 6574,
+      "whole_lines": 4491,
+      "line_fill": 0.6831457255856404
+    },
+    "fixed": {
+      "demand": 150772,
+      "filled": 88352,
+      "lost": 62420,
+      "fill": 0.5859974000477542,
+      "stock": 22812.26923076923,
+      "inventory_days": 27.537162072533363,
+      "stock_retail": 38471.92401394376,
+      "position_peak": 41696,
+      "units_ordered": 98343,
+      "cross_ship": 24832,
+      "lane_points": 45672,
+      "cap": 41696,
+      "cross_cap": 1042,
+      "policy": {
+        "model": "ma8",
+        "cross": 0.15,
+        "reserve": 0,
+        "safety": "flat",
+        "cover": 6,
+        "lead": 3,
+        "greedy": false
+      },
+      "lines": 6574,
+      "whole_lines": 3869,
+      "line_fill": 0.5885305749923943,
+      "purchase_schedule": "replay_base"
+    }
+  }
+}

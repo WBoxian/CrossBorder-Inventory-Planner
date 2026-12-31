@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="英国零售商四国历史销量回放。比较独立备货、固定采购跨仓代发与动态补货，核对 457 个 SKU 的库存和采购建议。"
+    />
+    <title>跨境库存计划 · 欧洲四仓</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="land.js"></script>
+    <script defer src="charts.js"></script>
+    <script defer src="desk.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至内容</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#overview"><img src="mark.svg" width="31" height="31" alt="" />跨境库存计划</a>
+        <nav aria-label="分析视图">
+          <a href="#overview">履约总览</a><a href="#forecast">需求预测</a><a href="#simulate">策略试算</a
+          ><a href="#orders">补货清单</a><a href="#ask">库存助手</a>
+        </nav>
+        <div class="links">
+          <a
+            class="textlink"
+            href="https://github.com/WBoxian/CrossBorder-Inventory-Planner"
+            target="_blank"
+            rel="noopener"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+          <a class="outline" href="CrossBorder-Inventory.zip" download
+            ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" /></svg
+            >Power BI</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <noscript>请启用 JavaScript 以浏览交互看板。源数据与复算步骤可从 GitHub 获取。</noscript>
+    </main>
+    <dialog id="detail" aria-labelledby="drawer-heading"></dialog>
+    <footer class="wrap">
+      <div>
+        原始销售来自
+        <a href="https://doi.org/10.24432/C5CG6D" target="_blank" rel="noopener"
+          >D. Chen · UCI Online Retail II</a
+        >（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a
+        >）。仓库、库存、提前期与线路均为情景假设。
+      </div>
+      <div>
+        <a
+          href="https://github.com/WBoxian/CrossBorder-Inventory-Planner/blob/main/PROTOCOL.md"
+          target="_blank"
+          rel="noopener"
+          >评测口径 ↗</a
+        >
+        <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">底图 Natural Earth ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

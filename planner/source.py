@@ -116,6 +116,7 @@ def prepare():
             "source_rows": sum(audit.values()),
             "filter": audit,
             "markets": dict(zip(("lines", "invoices", "units", "skus"), totals, strict=True)),
+            "test_market_units": int(weekly.loc[weekly.week >= VALID, "units"].sum()),
         }
         lines = db.execute("""
             SELECT date_diff('week', DATE '2009-12-07', sold_at)::INTEGER AS week,

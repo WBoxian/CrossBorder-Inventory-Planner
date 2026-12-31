@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from planner.forecast import Forecasts, forecast, reconcile, sba, score
-from planner.inventory import Policy, order, simulate
+from planner.inventory import Policy, early_gap, order, simulate
 from planner.network import LANE, apportion, redirect
 from planner.panel import Panel, cohort
 from planner.source import ROOT
@@ -125,3 +125,27 @@ def test_lock_detects_drift():
     validate({"plan": 1.0}, {"plan": 1.00000002})
     with pytest.raises(ValueError):
         validate({"plan": 1.0}, {"plan": 2.0})
+
+
+def test_same_po_control_and_deliveries():
+    panel, paths = mini()
+    base = simulate(panel, paths, Policy("ma8"))
+    po = base.history["buy"]
+    shared = simulate(panel, paths, Policy("ma8", 0.15), fixed_orders=po)
+    for key in ("buy", "arrival", "actual", "transit"):
+        np.testing.assert_array_equal(base.history[key], shared.history[key])
+    assert np.array_equal(base.history["opening"][0], shared.history["opening"][0])
+    assert (shared.history["closing"] <= base.history["closing"]).all()
+    for invalid in (po[:-1], po.astype(float), po - 100):
+        with pytest.raises(ValueError, match="baseline purchase"):
+            simulate(panel, paths, Policy("ma8", 0.15), fixed_orders=invalid)
+
+
+def test_shortage_before_receipt_is_not_erased_by_later_receipts():
+    first, gap = early_gap(
+        np.array([0, 10, 6, 0]),
+        [np.array([10, 0, 1, 0]), np.array([0, 0, 0, 10])],
+        np.array([8.0, 8.0, 12.0, 1.5]),
+    )
+    assert first.tolist() == [1, 0, 3, 1]
+    assert gap.tolist() == [2, 0, 2, 1]

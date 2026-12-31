@@ -47,6 +47,25 @@ def order(position, pred, sigma, abc, policy, ceiling):
     return target, po
 
 
+def early_gap(hand, scheduled, prediction):
+    """Earliest local shortfall and cumulative lost units before a new PO can arrive.
+
+    The released four-week total is spread evenly across weeks. Scheduled receipts
+    arrive at the beginning of each future week. A later arrival cannot undo a loss.
+    """
+    balance = hand.astype(float)
+    first = np.zeros_like(hand)
+    lost = np.zeros_like(balance)
+    for week in range(len(scheduled) + 1):
+        if week:
+            balance += scheduled[week - 1]
+        balance -= prediction / HORIZON
+        first[(balance < -1e-9) & (first == 0)] = week + 1
+        lost += np.maximum(0, -balance)
+        balance = np.maximum(balance, 0)
+    return first, np.ceil(lost - 1e-9).astype(np.int64)
+
+
 @dataclass
 class State:
     hand: np.ndarray
@@ -115,7 +134,13 @@ def initial(panel, start, policy):
     return State(hand, [np.zeros_like(hand) for _ in range(policy.lead)])
 
 
-def simulate(panel, paths, policy):
+def simulate(panel, paths, policy, *, fixed_orders=None):
+    if fixed_orders is not None and (
+        fixed_orders.shape != paths.pred[policy.model].shape
+        or not np.issubdtype(fixed_orders.dtype, np.integer)
+        or np.any(fixed_orders < 0)
+    ):
+        raise ValueError("Invalid baseline purchase schedule")
     cap, cross_cap = policy.limits(panel.units)
     state = initial(panel, paths.start, policy)
     rows = []
@@ -126,6 +151,8 @@ def simulate(panel, paths, policy):
         pipeline = state.transit()
         pred = paths.pred[policy.model][i]
         target, buy = order(opening + pipeline, pred, paths.sigma[i], panel.abc, policy, cap)
+        if fixed_orders is not None:
+            buy = fixed_orders[i]
         state.inbound.append(buy)
         position = opening + pipeline + buy
         actual = panel.units[t]

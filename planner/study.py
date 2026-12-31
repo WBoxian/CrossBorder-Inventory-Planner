@@ -114,31 +114,18 @@ def policies(base, final):
     }
 
 
-def stress(panel, paths, base, final):
-    rows = []
-    for key, levels in (
-        ("lead", (1, 3, 5)),
-        ("cover", (4, 6, 8)),
-        ("cross", (0.05, 0.15, 0.30)),
-    ):
-        for level in levels:
-            pair = {}
-            for name, rule in (("base", base), ("plan", final)):
-                scoped = (
-                    rule if name == "base" and key == "cross" else replace(rule, **{key: level})
-                )
-                m = simulate(panel, paths, scoped).metrics(panel.price)
-                pair[name] = {k: m[k] for k in ("fill", "lost", "stock", "cross_ship")}
-            rows.append(dict(factor=key, value=level, **pair))
-    return rows
-
-
 def run(lock, panel, lines, audit):
     base, final = Policy(**lock["baseline"]), Policy(**lock["chosen"])
     paths = forecast(panel.units, VALID, WEEKS)
     scores = compare(panel.units, paths)
     runs = {k: simulate(panel, paths, pol) for k, pol in policies(base, final).items()}
+    # Post-hoc diagnostic only. Reuse the exact SKU × market × week purchase
+    # schedule of the independent warehouses to isolate dispatch under fixed supply.
+    runs["fixed"] = simulate(
+        panel, paths, replace(base, cross=final.cross), fixed_orders=runs["base"].history["buy"]
+    )
     reports = {k: r.metrics(panel.price, lines) for k, r in runs.items()}
+    reports["fixed"]["purchase_schedule"] = "replay_base"
     summary = {
         "source": audit,
         "cohort": {
@@ -151,7 +138,6 @@ def run(lock, panel, lines, audit):
         },
         "scores": scores,
         "results": reports,
-        "sensitivity": stress(panel, paths, base, final),
     }
     return summary, paths, runs
 
