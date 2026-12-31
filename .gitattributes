@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.xlsx binary
+*.svg text
+*.json text
+*.csv text
+*.pbip text
+*.pbir text
+*.pbism text
+*.tmdl text
